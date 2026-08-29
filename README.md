@@ -103,23 +103,15 @@ The following design elements from the original paper are reproduced faithfully:
 
 ---
 
-## CPU baseline and speedup
+## Performance
 
-This executable invokes `baseline_rf` as a child process to compute the
-CPU training time and the GPU speedup ratio. `baseline_rf` must be on
-`PATH` or in the same directory as `bidmachrf`.
+BIDMachRF reports GPU training performance and CPU inference
+performance separately.
 
 **Important:** BIDMachRF performs inference on the CPU, not the GPU.
-The speedup ratio reported by this tool covers **training only**
-(H2D + GPU build: pack + sort + compress + impurity reduction).
-This is consistent with the survey's Section 6.6, which reports training
-and inference times separately for this reason.
-
-```
-CPU train time  ─────┐
-                     ├──> Speedup = CPU Train / Total GPU Train
-GPU train time  ─────┘         (H2D + GPU Build only; inference excluded)
-```
+Training measurements cover the GPU execution stages implemented by
+the reconstruction, while inference measurements are reported
+separately.
 
 ---
 
@@ -130,13 +122,12 @@ structured 7.1–7.6 format shared across all survey reconstructions:
 
 - **7.1** Correctness and reconstruction validation (train/test accuracy,
   degenerate-tree check)
-- **7.2** Training performance (H2D, GPU Build, CPU baseline, speedup)
+- **7.2** Training performance (H2D and GPU build stages)
 - **7.3** Prediction performance (CPU inference time, throughput in KSps)
 - **7.4** Tree structure analysis (nodes, leaves, depth, samples/leaf)
 - **7.5** How tree structure affects GPU behaviour (parallelism notes,
   memory layout, criterion)
 - **7.6** Memory consumption and resource requirements
-
 ---
 
 ## About
